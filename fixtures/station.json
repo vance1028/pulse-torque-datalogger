@@ -44,7 +44,8 @@
         "H2",
         "H4"
       ],
-      "stageAt": 22
+      "stageAt": 22,
+      "verifiedWorkMinutes": 4
     },
     "existing": {
       "immediateIndependent": [
