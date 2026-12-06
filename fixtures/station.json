@@ -1,0 +1,189 @@
+{
+  "parameters": {
+    "shared": {
+      "window": [
+        17,
+        38
+      ],
+      "probeOldMin": 15,
+      "probeLaterMin": 13,
+      "returnMin": 5
+    },
+    "substitute": {
+      "piece": "r7b",
+      "ready": 22,
+      "swapMin": 7
+    },
+    "prior": {
+      "accepted": [
+        "H1",
+        "H3"
+      ],
+      "suspect": [
+        "H2",
+        "H4"
+      ],
+      "customerAt": 31
+    },
+    "profiles": {
+      "base": {
+        "torque": [
+          5.6,
+          6.3
+        ],
+        "angle": [
+          35,
+          62
+        ],
+        "maxActions": 2
+      }
+    },
+    "replacementEligible": {
+      "id": "r7b",
+      "supportedHoles": [
+        "H2",
+        "H4"
+      ],
+      "stageAt": 22
+    },
+    "existing": {
+      "immediateIndependent": [
+        "H1",
+        "H3"
+      ],
+      "requiresRealSeal": true
+    },
+    "mountProbe": {
+      "checkMins": 15,
+      "backlogAcceptsPartial": true
+    }
+  },
+  "devices": [
+    [
+      "gun-old",
+      "line",
+      7
+    ],
+    [
+      "gun-pro",
+      "binary",
+      11
+    ],
+    [
+      "finder",
+      "udp",
+      5
+    ],
+    [
+      "finish",
+      "binary",
+      9
+    ]
+  ],
+  "events": [
+    [
+      2,
+      "finder",
+      "scan",
+      {
+        "nest": "n0",
+        "piece": "r7",
+        "hole": "H2",
+        "seenAt": 2,
+        "quality": "weak"
+      }
+    ],
+    [
+      4,
+      "gun-old",
+      "torque",
+      {
+        "gun": "ga",
+        "boot": 7,
+        "cycle": 8,
+        "hole": "H2",
+        "peak": 6,
+        "deg": 48,
+        "profile": "base"
+      }
+    ],
+    [
+      6,
+      "finder",
+      "scan",
+      {
+        "nest": "n0",
+        "piece": "r7",
+        "hole": "H4",
+        "seenAt": 6,
+        "quality": "weak"
+      }
+    ],
+    [
+      9,
+      "gun-pro",
+      "torque",
+      {
+        "gun": "gb",
+        "boot": 11,
+        "cycle": 1,
+        "hole": "H4",
+        "peak": 6.2,
+        "deg": 46,
+        "phases": [
+          0,
+          2,
+          6.2
+        ],
+        "profile": "base"
+      }
+    ],
+    [
+      12,
+      "finish",
+      "fixture",
+      {
+        "serial": "tight-a",
+        "place": "old",
+        "status": "free",
+        "trial": "r7-check",
+        "readAt": 12
+      }
+    ],
+    [
+      18,
+      "finish",
+      "close",
+      {
+        "item": "r7",
+        "worker": "shift",
+        "sequence": 20,
+        "phase": "held"
+      }
+    ],
+    [
+      20,
+      "finish",
+      "fixture",
+      {
+        "serial": "tight-a",
+        "place": "late",
+        "status": "requested",
+        "trial": "r8-retest",
+        "readAt": 20
+      }
+    ],
+    [
+      24,
+      "finder",
+      "scan",
+      {
+        "nest": "n2",
+        "piece": "r7b",
+        "hole": "H2",
+        "seenAt": 24,
+        "quality": "strong"
+      }
+    ]
+  ]
+}
